@@ -17,12 +17,42 @@ public class SearchEngine {
      * TODO 1 (5 pts): Add or REPLACE one document in the inverted index.
      * - Use TextTokenizer.uniqueWords(text) (tokenization is provided).
      * - Record the document's terms in documentWords.
-     * - For each unique term, store filename in index.get(term).
+     * - For each unique term, store filename i
+     * n index.get(term).
      * - When replacing an existing filename, first remove its OLD terms.
      * - Empty documents still count as indexed documents.
      */
-    public void indexDocument(String filename, String text) {
-        // TODO: implement
+    public void indexDocument(String filename, String text) 
+    {
+        Set<String> oldWords = documentWords.get(filename);
+        if(oldWords != null)
+        {
+            for(String word : oldWords)
+            {
+                Set<String> filenames = index.get(word);
+                filenames.remove(filename);
+                if(filenames.isEmpty())
+                {
+                    index.remove(word);
+                }
+            }
+        }
+        Set<String> newWords = TextTokenizer.uniqueWords(text);
+        documentWords.put(filename,newWords);
+        for(String word : newWords)
+        {
+            Set<String> filenames = index.get(word);
+            if(filenames == null)
+            {
+                filenames = new HashSet<>();
+            }
+            index.put(word, filenames);
+            filenames.add(filename);
+        }
+        
+
+       
+        
     }
 
     /**
