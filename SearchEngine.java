@@ -61,9 +61,23 @@ public class SearchEngine {
      * If the query has zero terms or MORE THAN ONE distinct term, return empty.
      * Never return an internal mutable Set directly; make a defensive copy.
      */
-    public Set<String> searchWord(String query) {
-        // TODO: implement
-        return new TreeSet<>();
+    public Set<String> searchWord(String query) 
+    {
+        Set<String> normal = TextTokenizer.uniqueWords(query);
+        if(normal.size() != 1)
+        {
+            return new TreeSet<>();
+        }
+        String word = normal.iterator().next();
+        Set<String> filenames = index.get(word);
+        if(filenames == null)
+        {
+            return new TreeSet<>();
+        }
+        return new TreeSet<>(filenames);
+
+
+
     }
 
     /**
