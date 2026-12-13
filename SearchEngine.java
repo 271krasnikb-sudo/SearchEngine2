@@ -86,8 +86,26 @@ public class SearchEngine {
      * Do not modify any Set held inside index.
      */
     public Set<String> searchAllWords(String query) {
-        // TODO: implement
+        Set<String> normal = TextTokenizer.uniqueWords(query);
+        if(normal.size() == null)
+        {
+            return new TreeSet<>();
+        }
         return new TreeSet<>();
+
+        Set<String> result = null;
+        for(String word : words){
+            Set<String> filesnames = index.get(word);
+            if(filesnames == null){
+                return new TreeSet<>();
+            }
+            if(result = null){
+                result = new TreeSet<>(filenames);
+            } else{
+                result.retainAll(filenames);     //got method from oracle api docs
+            }
+        }
+        return result;
     }
 
     /**
@@ -95,8 +113,23 @@ public class SearchEngine {
      * This is set UNION (OR). No searchable words -> empty result.
      */
     public Set<String> searchAnyWords(String query) {
-        // TODO: implement
+       Set<String> normal = TextTokenizer.uniqueWords(query);
+        if(normal.size() == null)
+        {
+            return new TreeSet<>();
+        }
         return new TreeSet<>();
+
+        Set<String> result = null;
+        for(String word : words){
+            Set<String> filesnames = index.get(word);
+            if(result = null){
+                result = new TreeSet<>(filenames);
+            } else{
+                result.addAll(filenames);     //got method from oracle api docs
+            }
+        }
+        return result;
     }
 
     /**
@@ -106,8 +139,19 @@ public class SearchEngine {
      * This must also work for documents with no searchable words.
      */
     public boolean removeDocument(String filename) {
-        // TODO: implement
+        Set<String> words = documentWords.remove(filename);
+        if(words == null){
         return false;
+        }
+        for(String word : words){
+            Set<String> filenames = index.get(word);
+            filenames.remove(filename);
+            if(filenames.isEmpty())
+            {
+                index.remove(word);
+            }
+        }
+        return true;
     }
 
     // PROVIDED: Accessors for the console menu and for checking your results.
