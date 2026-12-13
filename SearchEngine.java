@@ -87,22 +87,20 @@ public class SearchEngine {
      */
     public Set<String> searchAllWords(String query) {
         Set<String> normal = TextTokenizer.uniqueWords(query);
-        if(normal.size() == null)
-        {
+        if (normal.isEmpty()) {
             return new TreeSet<>();
         }
-        return new TreeSet<>();
 
         Set<String> result = null;
-        for(String word : words){
-            Set<String> filesnames = index.get(word);
-            if(filesnames == null){
+        for (String word : normal) {
+            Set<String> filenames = index.get(word);
+            if (filenames == null) {
                 return new TreeSet<>();
             }
-            if(result = null){
+            if (result == null) {
                 result = new TreeSet<>(filenames);
-            } else{
-                result.retainAll(filenames);     //got method from oracle api docs
+            } else {
+                result.retainAll(filenames);
             }
         }
         return result;
@@ -114,19 +112,15 @@ public class SearchEngine {
      */
     public Set<String> searchAnyWords(String query) {
        Set<String> normal = TextTokenizer.uniqueWords(query);
-        if(normal.size() == null)
-        {
+        if (normal.isEmpty()) {
             return new TreeSet<>();
         }
-        return new TreeSet<>();
 
-        Set<String> result = null;
-        for(String word : words){
-            Set<String> filesnames = index.get(word);
-            if(result = null){
-                result = new TreeSet<>(filenames);
-            } else{
-                result.addAll(filenames);     //got method from oracle api docs
+        Set<String> result = new TreeSet<>();
+        for (String word : normal) {
+            Set<String> filenames = index.get(word);
+            if (filenames != null) {
+                result.addAll(filenames);
             }
         }
         return result;
