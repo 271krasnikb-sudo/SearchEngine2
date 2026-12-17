@@ -35,6 +35,7 @@ SearchWithNot() - the method iterates the query split by spaces and then sorts e
 
 ## Testing
 /*
+(Test, method, result/value)
 ("SECURITY!", searchWord, [02_network_security.txt, 09_cyber_incident.txt])
 ("dinosaur", searchWord, [])
 ("network security", searchAllWords, [02_network_security.txt, 09_cyber_incident.txt])
