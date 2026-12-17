@@ -9,7 +9,7 @@ import java.util.List;
 /** PROVIDED: Locates all .txt documents in one folder and loads UTF-8 text. */
 public final class DocumentLoader {
     private DocumentLoader() { }
-
+    
     public static List<Path> textFiles(Path folder) throws IOException {
         if (!Files.isDirectory(folder)) {
             throw new IOException("Document folder not found: " + folder);

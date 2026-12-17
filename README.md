@@ -39,7 +39,7 @@ SearchWithNot() - the method iterates the query split by spaces and then sorts e
 ("network security", searchAllWords, [02_network_security.txt, 09_cyber_incident.txt])
 ("security dinosaur", searchAllWords, [])
 ("security dinosaur", searchAnyWords, [02_network_security.txt, 09_cyber_incident.txt])
-("security AND NOT firewall", searchWithNot, 09_cyber_incident.txt)
+("security AND NOT firewall", searchWithNot, [09_cyber_incident.txt])
 ("11_empty.txt", removeDocument, true)
 ("02_network_security.txt", removeDocument, true)
 
