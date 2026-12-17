@@ -34,6 +34,18 @@ Removal: removes the filename from the document of words Map. If the filename wa
 SearchWithNot() - the method iterates the query split by spaces and then sorts each word in it into a string of words to be added, and ones to be removed. It then calls searchAllWords for all of the desired words and calls searchAnyWords for the words that we do not want. Then is uses removeAll to get rid of all filenames that contain the non-desired words from the set of filenames with the desired words. It only works if you use all capitals for the booleans in order to distinguish the boolean call from a call with the word and from a filename.
 
 ## Testing
+/*
+("SECURITY!", searchWord, [02_network_security.txt, 09_cyber_incident.txt])
+("dinosaur", searchWord, [])
+("network security", searchAllWords, [02_network_security.txt, 09_cyber_incident.txt])
+("security dinosaur", searchAllWords, [])
+("security dinosaur", searchAnyWords, [02_network_security.txt, 09_cyber_incident.txt])
+("security AND NOT firewall", searchWithNot, [09_cyber_incident.txt])
+("11_empty.txt", removeDocument, true)
+("maze" after re-indexing 10_game_design.txt as "Chess is a board game.", searchWord, [04_robotics_club.txt])
+("02_network_security.txt", removeDocument, true)
+("security" after removing 02_network_security.txt, searchWord, [09_cyber_incident.txt])
+*/
 
 ## Sources
 [List every permitted outside resource with enough information to locate it.]
