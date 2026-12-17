@@ -6,7 +6,7 @@ import java.util.Scanner;
 /** PROVIDED: Command-line menu. Students implement the SearchEngine methods. */
 public class SearchMain {
     public static void main(String[] args) {
-        Path folder = Path.of(args.length > 0 ? args[0] : "data/docs");
+        Path folder = Path.of(args.length > 0 ? args[0] : ".");
         SearchEngine engine = new SearchEngine();
         try {
             for (Path file : DocumentLoader.textFiles(folder)) {
@@ -31,6 +31,7 @@ public class SearchMain {
                 System.out.println("4. List indexed documents");
                 System.out.println("5. Remove a document from the index");
                 System.out.println("6. Index statistics");
+                System.out.println("7. Use AND and NOT in your search");
                 System.out.println("0. Exit");
                 System.out.print("Choice: ");
                 if (!in.hasNextLine()) return;
@@ -47,6 +48,12 @@ public class SearchMain {
                     String name = in.nextLine().trim();
                     System.out.println(engine.removeDocument(name) ? "Removed: " + name
                                                                   : "No such indexed document.");
+                } else if (choice.equals("7")) {
+                    System.out.print("Search terms: ");
+                    if (!in.hasNextLine()) return;
+                    String query = in.nextLine();
+                    Set<String> matches = engine.searchWithNot(query);
+                    display("Matches", matches);
                 } else if (choice.equals("1") || choice.equals("2") || choice.equals("3")) {
                     System.out.print("Search terms: ");
                     if (!in.hasNextLine()) return;

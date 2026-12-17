@@ -100,6 +100,7 @@ public class SearchEngine {
             if (result == null) {
                 result = new TreeSet<>(filenames);
             } else {
+                //method from oracle
                 result.retainAll(filenames);
             }
         }
@@ -120,6 +121,7 @@ public class SearchEngine {
         for (String word : normal) {
             Set<String> filenames = index.get(word);
             if (filenames != null) {
+                //method from oracle
                 result.addAll(filenames);
             }
         }
@@ -146,7 +148,36 @@ public class SearchEngine {
             }
         }
         return true;
+    } 
+    //EXTENSION 3: searching with booleans(EX: Tree AND Dog AND Cat and NOT Cow)
+    public Set<String> searchWithNot(String query)
+    {
+        String contain = "";
+        String remove = "";
+        boolean not = false;
+        for(String part : query.split(" +"))
+        {
+            if(part.equals("NOT"))
+            {
+                not = true;
+            }
+            else if(not)
+            {
+                remove += part + " ";
+            }
+            else if(!part.equals("AND"))
+            {
+                contain += part + " ";
+            }
+            
+        }
+        Set<String> start = searchAllWords(contain);
+        Set<String> getRid = searchAnyWords(remove);
+        start.removeAll(getRid);
+        return start;
     }
+    
+
 
     // PROVIDED: Accessors for the console menu and for checking your results.
     public int documentCount() { return documentWords.size(); }
